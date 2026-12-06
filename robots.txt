@@ -22,4 +22,4 @@ Allow: /
 User-agent: Applebot
 Allow: /
 
-Sitemap: https://isapromord.github.io/howardluna/sitemap.xml
+Sitemap: https://howardluna.com/sitemap.xml
