@@ -1321,7 +1321,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      // Solo mide si el visitante aceptó (assets/analytics.js crea gtag)
+      // assets/analytics.js crea gtag
       const track = (name, params = {}) => {
         try {
           if (typeof window.gtag === 'function') window.gtag('event', name, params);
