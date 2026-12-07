@@ -787,7 +787,7 @@
         <div class="hm-biz">
           <a href="https://alveare.do/?referer=19201" target="_blank" rel="noopener noreferrer" style="--c:#fd8505" data-track="menu_alveare"><b>Alveare Realty</b><span>Bienes raíces ↗</span></a>
           <a href="https://wiseservicesrd.com/" target="_blank" rel="noopener noreferrer" style="--c:#2dd4bf" data-track="menu_wise"><b>Wise Services RD</b><span>Administración ↗</span></a>
-          <a href="https://isapromord.github.io/isapromord.com/" target="_blank" rel="noopener noreferrer" style="--c:#8b9bff" data-track="menu_isapromord"><b>ISAPromoRD</b><span>Diseño web ↗</span></a>
+          <a href="https://isapromord.com/" target="_blank" rel="noopener noreferrer" style="--c:#8b9bff" data-track="menu_isapromord"><b>ISAPromoRD</b><span>Diseño web ↗</span></a>
         </div>
         <a class="hm-wa" href="https://wa.me/18294554783?text=Hola%20Howard%2C%20quiero%20asesor%C3%ADa." target="_blank" rel="noopener noreferrer" data-track="whatsapp">Escríbeme por WhatsApp</a>
         <p class="hm-contact"><a href="tel:+18294554783">+1 (829) 455-4783</a><a href="mailto:howard@alveare.do">howard@alveare.do</a></p>
@@ -865,7 +865,7 @@
           <h3 id="oT2">Páginas web para que tus clientes te encuentren.</h3>
           <p class="o-lead">Con ISAPromoRD hago páginas web rápidas para negocios, preparadas para salir en Google y Google Maps, con respuestas automáticas por WhatsApp.</p>
           <ul><li>Páginas que cargan rápido en el celular</li><li>Aparecer en Google y Google Maps</li><li>WhatsApp que responde solo</li><li>Registro de tus clientes</li></ul>
-          <div class="o-btns"><a class="o-btn primary" href="https://isapromord.github.io/isapromord.com/" target="_blank" rel="noopener noreferrer" data-track="orbit_isapromord">Visitar ISAPromoRD ↗</a></div>
+          <div class="o-btns"><a class="o-btn primary" href="https://isapromord.com/" target="_blank" rel="noopener noreferrer" data-track="orbit_isapromord">Visitar ISAPromoRD ↗</a></div>
         </article>
       </div>
     </div>
@@ -1225,7 +1225,7 @@
             <span class="venture-kicker">Fundador · Páginas web para negocios</span>
             <h3>ISAPromoRD</h3>
             <p>Hacemos páginas web rápidas para negocios, las preparamos para salir en Google, en Google Maps y en asistentes como ChatGPT, y configuramos WhatsApp para que responda solo a cualquier hora.</p>
-            <a class="venture-link" href="https://isapromord.github.io/isapromord.com/" target="_blank" rel="noopener noreferrer">Visitar ISAPromoRD ↗</a>
+            <a class="venture-link" href="https://isapromord.com/" target="_blank" rel="noopener noreferrer">Visitar ISAPromoRD ↗</a>
           </article>
         </div>
       </div>
@@ -1298,13 +1298,13 @@
           <a href="https://www.instagram.com/howard.alveare/" target="_blank" rel="noopener noreferrer">Instagram</a>
           <a href="https://www.tiktok.com/@howard.alveare" target="_blank" rel="noopener noreferrer">TikTok</a>
           <a href="https://wiseservicesrd.com/" target="_blank" rel="noopener noreferrer">Wise Services RD</a>
-          <a href="https://isapromord.github.io/isapromord.com/" target="_blank" rel="noopener noreferrer">ISAPromoRD</a>
+          <a href="https://isapromord.com/" target="_blank" rel="noopener noreferrer">ISAPromoRD</a>
         </div>
       </div>
 
       <div class="footer-bottom">
         <span>© 2026 Howard Luna · Asesor Inmobiliario en Alveare Realty · Santo Domingo, República Dominicana.</span>
-        <span>Página hecha por <a href="https://isapromord.github.io/isapromord.com/" target="_blank" rel="noopener noreferrer" style="color:#ffb35c; font-weight:700;">ISAPromoRD</a></span>
+        <span>Página hecha por <a href="https://isapromord.com/" target="_blank" rel="noopener noreferrer" style="color:#ffb35c; font-weight:700;">ISAPromoRD</a></span>
       </div>
     </div>
   </footer>
@@ -1320,17 +1320,15 @@
     window.addEventListener('DOMContentLoaded', () => {
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      // Analytics hook: funciona con GA4 (gtag), Plausible o dataLayer si los agregas
+      // Solo mide si el visitante aceptó (assets/analytics.js crea gtag)
       const track = (name, params = {}) => {
         try {
           if (typeof window.gtag === 'function') window.gtag('event', name, params);
-          if (typeof window.plausible === 'function') window.plausible(name, { props: params });
-          (window.dataLayer = window.dataLayer || []).push({ event: name, ...params });
         } catch (e) {}
       };
       document.addEventListener('click', (e) => {
         const a = e.target.closest('a[data-track], button[data-track]');
-        if (a) track(a.dataset.track, { label: (a.textContent || '').trim().slice(0, 60), href: a.getAttribute('href') || '' });
+        if (a && a.dataset.track !== 'whatsapp') track(a.dataset.track); // WhatsApp ya lo cuenta analytics.js
       });
       let simTracked = false;
       document.querySelectorAll('#simPrice,#simYears,#simConfotur').forEach(el => el.addEventListener('input', () => {
@@ -1353,11 +1351,11 @@
         };
         document.getElementById('leadWa').addEventListener('click', () => {
           const m = build();
-          if (m) { track('lead_submit', { via: 'whatsapp' }); window.open('https://wa.me/18294554783?text=' + encodeURIComponent(m), '_blank', 'noopener'); }
+          if (m) { track('generate_lead', { via: 'whatsapp' }); window.open('https://wa.me/18294554783?text=' + encodeURIComponent(m), '_blank', 'noopener'); }
         });
         document.getElementById('leadMail').addEventListener('click', () => {
           const m = build();
-          if (m) { track('lead_submit', { via: 'email' }); window.location.href = 'mailto:howard@alveare.do?subject=' + encodeURIComponent('Consulta desde la web de Howard Luna') + '&body=' + encodeURIComponent(m); }
+          if (m) { track('generate_lead', { via: 'email' }); window.location.href = 'mailto:howard@alveare.do?subject=' + encodeURIComponent('Consulta desde la web de Howard Luna') + '&body=' + encodeURIComponent(m); }
         });
       }
 

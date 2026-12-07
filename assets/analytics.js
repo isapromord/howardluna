@@ -1,21 +1,29 @@
-/* GA4 con consentimiento: no se carga nada hasta que el visitante acepta. */
+/* Google Tag Manager + Analytics (G-4FTD2J4C7S) con consentimiento: no se carga nada hasta que el visitante acepta.
+   Los eventos no llevan el enlace de WhatsApp, porque puede incluir datos que escribió el visitante. */
 (function () {
-  var GA_ID = 'G-KYXLD7BBE4';
+  var GTM_ID = 'GTM-5F3JQG62';
   var KEY = 'hl_analytics_consent';
   var consent = null;
   try { consent = localStorage.getItem(KEY); } catch (e) {}
 
   function loadGA() {
-    if (window.__gaLoaded) return;
+    if (window.__gaLoaded || location.hostname !== 'howardluna.com') return;
     window.__gaLoaded = true;
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
     window.gtag('js', new Date());
-    window.gtag('config', GA_ID, { anonymize_ip: true });
     var s = document.createElement('script');
     s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID;
     document.head.appendChild(s);
+
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var name = a.hostname === 'wa.me' ? 'whatsapp_click' : a.protocol === 'tel:' ? 'phone_click' : a.protocol === 'mailto:' ? 'email_click' : null;
+      if (name) window.gtag('event', name);
+    }, true);
   }
 
   function save(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }

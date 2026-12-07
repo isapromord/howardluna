@@ -13,7 +13,7 @@
 
 ## 2. Empresas de Howard Luna
 1. **Wise Services RD** (https://wiseservicesrd.com/): Administra apartamentos en renta y condominios en Santo Domingo: cobra rentas, se encarga del mantenimiento y cumple con la Ley 5038, la DGII y la TSS. Manda un reporte cada mes al propietario.
-2. **ISAPromoRD** (https://isapromord.github.io/isapromord.com/): Hace páginas web rápidas, posiciona negocios en Google Maps (SEO local) y monta agentes de WhatsApp con IA para negocios en República Dominicana.
+2. **ISAPromoRD** (https://isapromord.com/): Hace páginas web rápidas, posiciona negocios en Google Maps (SEO local) y monta agentes de WhatsApp con IA para negocios en República Dominicana.
 
 ## Guías
 - Cómo comprar un apartamento en Santo Domingo (Guía 2026, incluye Ley CONFOTUR), por Howard Luna: https://howardluna.com/guia-comprar-apartamento-santo-domingo-confotur/
