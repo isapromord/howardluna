@@ -33,7 +33,7 @@ window.addEventListener('DOMContentLoaded', function () {
   var mx = 0, my = 0, smx = 0, smy = 0;
   function geom() {
     var w = stage.clientWidth, h = stage.clientHeight, narrow = w < 760;
-    return { w: w, h: h, rx: narrow ? w * .36 : Math.min(w * .23, 380), ry: h * (narrow ? .06 : .08), cy: h * (narrow ? .68 : .66) - h * .5 };
+    return { w: w, h: h, drop: narrow ? 0 : h * .08, rx: narrow ? w * .36 : Math.min(w * .23, 380), ry: h * (narrow ? .06 : .08), cy: h * (narrow ? .68 : .66) - h * .5 };
   }
   stage.addEventListener('scroll', function () { stage.scrollTop = 0; stage.scrollLeft = 0; });
   var G = geom();
@@ -67,8 +67,19 @@ window.addEventListener('DOMContentLoaded', function () {
     var idx = ((Math.round(-rot / STEP) % N) + N) % N;
     if (idx !== active) { active = idx; syncActive(); }
   }
+  /* La palabra del negocio de frente sube a la línea de arriba (sobre la cabeza), donde nada la tapa.
+     Se reordena con FLIP: se mide, se cambia el orden y cada palabra viaja desde donde estaba. */
+  function reorderWords() {
+    var before = words.map(function (w) { return w.getBoundingClientRect().top; });
+    words.forEach(function (w, i) { w.style.order = (i - active + N) % N; });
+    words.forEach(function (w, i) {
+      var dy = before[i] - w.getBoundingClientRect().top;
+      if (Math.abs(dy) > 1) gsap.fromTo(w, { y: dy }, { y: 0, duration: .8, ease: 'expo.inOut', overwrite: 'auto' });
+    });
+  }
   function syncActive() {
     setAccent(colors[active]);
+    reorderWords();
     words.forEach(function (w, i) { w.classList.toggle('on', i === active && pull > .6); });
     [].forEach.call(dots.children, function (d, i) { d.setAttribute('aria-current', i === active ? 'true' : 'false'); });
     if (pull > .6) gsap.fromTo(words[active], { scale: .96 }, { scale: 1, duration: .9, ease: 'expo.out' });
@@ -77,10 +88,10 @@ window.addEventListener('DOMContentLoaded', function () {
   function step(dir) { target = Math.round(target / STEP) * STEP - dir * STEP; vel = 0; }
 
   /* ---------- Bucle ---------- */
-  var onScreen = true, lastKey = '';
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; }, { rootMargin: '100px' }).observe(stage);
+  var lastKey = '';
+  function onScreen() { var r = stage.getBoundingClientRect(); return r.bottom > -50 && r.top < innerHeight + 50; }
   gsap.ticker.add(function () {
-    if (!onScreen) return;
+    if (!onScreen()) return;
     var key = [target.toFixed(2), rot.toFixed(2), vel.toFixed(2), mx.toFixed(3), my.toFixed(3), smx.toFixed(3), smy.toFixed(3), pull.toFixed(3), spread.toFixed(3), dragging].join();
     if (key === lastKey && Math.abs(target - rot) < .01) return;
     lastKey = key;
@@ -88,7 +99,7 @@ window.addEventListener('DOMContentLoaded', function () {
     rot += (target - rot) * (dragging ? .35 : .085);
     smx += (mx - smx) * .06; smy += (my - smy) * .06;
     var e = ease(pull);
-    gsap.set(portrait, { xPercent: -50, x: smx * -16, y: (1 - e) * G.h * .1 + smy * -6, scale: 1.3 - .3 * e, transformOrigin: '50% 7%' });
+    gsap.set(portrait, { xPercent: -50, x: smx * -16, y: (1 - e) * G.h * .1 + e * G.drop + smy * -6, scale: 1.3 - .3 * e, transformOrigin: '50% 7%' });
     gsap.set('#oWords', { x: smx * 22, y: smy * 8 + (1 - e) * 40, opacity: e });
     render();
   });
@@ -173,7 +184,7 @@ window.addEventListener('DOMContentLoaded', function () {
   window.addEventListener('resize', function () { G = geom(); sizeDust(); });
   for (var k = 0; k < 30; k++) P.push({ x: Math.random(), y: Math.random(), r: Math.random() * 1.6 + .4, v: Math.random() * .00035 + .0001, a: Math.random() * .5 + .15, ph: Math.random() * 6.28 });
   gsap.ticker.add(function (time) {
-    if (!onScreen) return;
+    if (!onScreen()) return;
     var w = stage.clientWidth, h = stage.clientHeight; cx.clearRect(0, 0, w, h);
     cx.fillStyle = colors[Math.max(0, active)];
     for (var i = 0; i < P.length; i++) {
