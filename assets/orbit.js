@@ -1,4 +1,4 @@
-/* Órbita de portada. El contenido (tarjetas y paneles) está en el HTML; aquí solo va el movimiento.
+/* Órbita de portada. El contenido (tarjetas) está en el HTML; aquí solo va el movimiento.
    Corre después del script principal, que crea Lenis y registra ScrollTrigger (window.__hlLenis). */
 window.addEventListener('DOMContentLoaded', function () {
   var stage = document.getElementById('servicios');
@@ -9,77 +9,15 @@ window.addEventListener('DOMContentLoaded', function () {
   var words = [].slice.call(stage.querySelectorAll('.o-w'));
   var colors = cards.map(function (c) { return c.dataset.color; });
   var N = cards.length, STEP = 360 / N;
-  var panel = document.getElementById('oPanel'), sheet = document.getElementById('oSheet');
-  var pcs = [].slice.call(panel.querySelectorAll('.o-pc'));
-  var visual = document.getElementById('oVisual');
-  var panelOpen = false, lastFocus = null, auto = null;
+  var auto = null;
   var lenis = window.__hlLenis || null;
   var hasGsap = typeof gsap !== 'undefined';
 
-  function setAccent(c) { stage.style.setProperty('--accent', c); panel.style.setProperty('--accent', c); }
+  function setAccent(c) { stage.style.setProperty('--accent', c); }
 
-  /* ---------- Panel ---------- */
+  /* ---------- Tocar una tarjeta: ir a la página de ese negocio (biz.js hace la transición) ---------- */
   function stopAuto() { if (auto) { clearInterval(auto); auto = null; } }
-  document.getElementById('oClose').addEventListener('click', closePanel);
-  document.getElementById('oScrim').addEventListener('click', closePanel);
-  window.addEventListener('keydown', function (e) {
-    if (!panelOpen) return;
-    if (e.key === 'Escape') closePanel();
-    if (e.key === 'Tab') {
-      var f = [].slice.call(sheet.querySelectorAll('button, a[href]')).filter(function (el) { return el.offsetParent !== null; });
-      if (!f.length) return;
-      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
-      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
-    }
-  });
-  function openPanel(i, from) {
-    lastFocus = document.activeElement;
-    setAccent(colors[i]);
-    pcs.forEach(function (p, k) { p.hidden = k !== i; });
-    panel.setAttribute('aria-labelledby', pcs[i].querySelector('h3').id);
-    visual.innerHTML = '';
-    visual.appendChild(cards[i].querySelector('.o-scene').cloneNode(true));
-    visual.firstChild.style.transform = '';
-    panel.hidden = false; panel.classList.add('open'); panelOpen = true;
-    if (lenis) lenis.stop();
-    document.getElementById('oClose').focus();
-    if (reduce || !hasGsap) { document.getElementById('oScrim').style.opacity = 1; return; }
-    var tl = gsap.timeline();
-    tl.to('#oScrim', { opacity: 1, duration: .4 }, 0);
-    if (from) {
-      var r = from.getBoundingClientRect(), s = sheet.getBoundingClientRect();
-      tl.fromTo(sheet, { clipPath: 'inset(' + Math.max(0, r.top - s.top) + 'px ' + Math.max(0, s.right - r.right) + 'px ' + Math.max(0, s.bottom - r.bottom) + 'px ' + Math.max(0, r.left - s.left) + 'px round 22px)' },
-        { clipPath: 'inset(0px 0px 0px 0px round 28px)', duration: .85, ease: 'expo.out' }, 0);
-    } else tl.fromTo(sheet, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .6, ease: 'expo.out' }, 0);
-    tl.from(pcs[i].children, { y: 24, opacity: 0, duration: .6, stagger: .06, ease: 'expo.out' }, .25);
-    tl.from(visual.firstChild, { y: 50, rotate: -4, scale: .9, opacity: 0, duration: 1, ease: 'expo.out' }, .2);
-    tl.from(visual.querySelectorAll('.m-chip, .m-pin, .m-wa, .m-row'), { scale: .6, opacity: 0, duration: .6, stagger: .08, ease: 'back.out(2)' }, .5);
-  }
-  function closePanel() {
-    if (!panelOpen) return; panelOpen = false;
-    function done() {
-      panel.classList.remove('open'); panel.hidden = true;
-      if (hasGsap && !reduce) { gsap.set(sheet, { clearProps: 'all' }); gsap.set(pcs.map(function (p) { return p.children; }), { clearProps: 'all' }); }
-      if (lenis) lenis.start();
-      if (lastFocus && lastFocus.focus) lastFocus.focus();
-    }
-    if (reduce || !hasGsap) return done();
-    gsap.to('#oScrim', { opacity: 0, duration: .35 });
-    gsap.to(sheet, { opacity: 0, y: 24, duration: .35, ease: 'power2.in', onComplete: done });
-  }
-
-  /* Enlaces internos del panel (p. ej. "Ver proyectos"): cerrar y luego bajar */
-  panel.querySelectorAll('a[href^="#"]').forEach(function (a) {
-    a.addEventListener('click', function (e) {
-      e.preventDefault();
-      var t = document.querySelector(a.getAttribute('href'));
-      closePanel();
-      setTimeout(function () {
-        if (!t) return;
-        if (lenis) lenis.scrollTo(t, { offset: -92, duration: 1.15 }); else t.scrollIntoView({ behavior: 'smooth' });
-      }, 420);
-    });
-  });
+  function openPanel(i) { stopAuto(); location.href = cards[i].dataset.href; }
 
   if (reduce || !hasGsap || typeof ScrollTrigger === 'undefined') {
     stage.classList.remove('nojs'); stage.classList.add('rm'); reduce = true;
@@ -139,7 +77,13 @@ window.addEventListener('DOMContentLoaded', function () {
   function step(dir) { target = Math.round(target / STEP) * STEP - dir * STEP; vel = 0; }
 
   /* ---------- Bucle ---------- */
+  var onScreen = true, lastKey = '';
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; }, { rootMargin: '100px' }).observe(stage);
   gsap.ticker.add(function () {
+    if (!onScreen) return;
+    var key = [target.toFixed(2), rot.toFixed(2), vel.toFixed(2), mx.toFixed(3), my.toFixed(3), smx.toFixed(3), smy.toFixed(3), pull.toFixed(3), spread.toFixed(3), dragging].join();
+    if (key === lastKey && Math.abs(target - rot) < .01) return;
+    lastKey = key;
     if (!dragging && Math.abs(vel) > .05) { target += vel; vel *= .94; if (Math.abs(vel) < .6) { target = Math.round(target / STEP) * STEP; vel = 0; } }
     rot += (target - rot) * (dragging ? .35 : .085);
     smx += (mx - smx) * .06; smy += (my - smy) * .06;
@@ -163,7 +107,7 @@ window.addEventListener('DOMContentLoaded', function () {
     }
   });
   ScrollTrigger.sort(); ScrollTrigger.refresh();
-  gsap.from(portrait.querySelector('.o-me'), { opacity: 0, scale: 1.08, duration: 1.6, ease: 'expo.out' });
+  gsap.from(portrait.querySelector('.o-me'), { scale: 1.06, duration: 1.6, ease: 'expo.out' });
 
   /* Enlaces a #servicios: llevar al punto donde las tarjetas ya están abiertas */
   document.querySelectorAll('a[href="#servicios"]').forEach(function (a) {
@@ -175,7 +119,7 @@ window.addEventListener('DOMContentLoaded', function () {
   });
 
   /* Auto-giro suave hasta que el usuario interactúe */
-  auto = setInterval(function () { if (spread > .95 && !panelOpen && !dragging) step(1); }, 4200);
+  auto = setInterval(function () { if (spread > .95 && !dragging) step(1); }, 4200);
 
   /* ---------- Arrastre ---------- */
   var lastX = 0, lastT = 0, downIdx = -1;
@@ -208,7 +152,7 @@ window.addEventListener('DOMContentLoaded', function () {
   ring.addEventListener('pointerup', release); ring.addEventListener('pointercancel', release);
   stage.addEventListener('pointermove', function (e) { if (!e.target.closest('.o-ring')) trackMouse(e); });
   window.addEventListener('keydown', function (e) {
-    if (panelOpen || spread < .9 || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
+    if (spread < .9 || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
     var r = stage.getBoundingClientRect(); if (r.bottom < 0 || r.top > window.innerHeight) return;
     if (e.key === 'ArrowRight') { stopAuto(); step(1); } else if (e.key === 'ArrowLeft') { stopAuto(); step(-1); }
   });
@@ -221,13 +165,15 @@ window.addEventListener('DOMContentLoaded', function () {
   });
 
   /* ---------- Polvo de luz ---------- */
-  var cv = document.getElementById('oDust'), cx = cv.getContext('2d'), P = [];
+  var cv = document.getElementById('oDust');
+  if (window.matchMedia('(max-width: 767px), (pointer: coarse)').matches) { cv.style.display = 'none'; return; }
+  var cx = cv.getContext('2d'), P = [];
   function sizeDust() { var dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = stage.clientWidth * dpr; cv.height = stage.clientHeight * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); }
   sizeDust();
   window.addEventListener('resize', function () { G = geom(); sizeDust(); });
-  for (var k = 0; k < 46; k++) P.push({ x: Math.random(), y: Math.random(), r: Math.random() * 1.6 + .4, v: Math.random() * .00035 + .0001, a: Math.random() * .5 + .15, ph: Math.random() * 6.28 });
+  for (var k = 0; k < 30; k++) P.push({ x: Math.random(), y: Math.random(), r: Math.random() * 1.6 + .4, v: Math.random() * .00035 + .0001, a: Math.random() * .5 + .15, ph: Math.random() * 6.28 });
   gsap.ticker.add(function (time) {
-    var r = stage.getBoundingClientRect(); if (r.bottom < 0 || r.top > window.innerHeight) return;
+    if (!onScreen) return;
     var w = stage.clientWidth, h = stage.clientHeight; cx.clearRect(0, 0, w, h);
     cx.fillStyle = colors[Math.max(0, active)];
     for (var i = 0; i < P.length; i++) {
