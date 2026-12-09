@@ -33,7 +33,7 @@
         };
         document.getElementById('leadWa').addEventListener('click', () => {
           const m = build();
-          if (m) { track('generate_lead', { via: 'whatsapp' }); window.open('https://wa.me/18294554783?text=' + encodeURIComponent(m), '_blank', 'noopener'); }
+          if (m) { track('generate_lead', { via: 'whatsapp' }); window.open('https://wa.me/18294554783?text=' + encodeURIComponent(m + ' (desde formulario de ' + location.hostname + location.pathname + ')'), '_blank', 'noopener'); }
         });
         document.getElementById('leadMail').addEventListener('click', () => {
           const m = build();
@@ -255,7 +255,7 @@
         document.getElementById('simTotalBenefit').textContent = fmtUSD(totalBenefit);
 
         const msg = encodeURIComponent(
-          `Hola Howard, simulé mi inversión en tu web: Presupuesto ${fmtUSD(price)}, horizonte ${years} años, CONFOTUR: ${hasConfotur ? 'Sí' : 'No'} (beneficio proyectado ${fmtUSD(totalBenefit)}). ¿Qué proyectos verificados me recomiendas?`
+          `Hola Howard, simulé mi inversión en tu web: Presupuesto ${fmtUSD(price)}, horizonte ${years} años, CONFOTUR: ${hasConfotur ? 'Sí' : 'No'} (beneficio proyectado ${fmtUSD(totalBenefit)}). ¿Qué proyectos verificados me recomiendas? (desde calculadora de ${location.hostname + location.pathname})`
         );
         document.getElementById('simWaBtn').href = `https://wa.me/18294554783?text=${msg}`;
       };
