@@ -74,8 +74,7 @@
 .ln-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#0b1426;font:800 1rem/1 sans-serif;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3)}
 .ln-arrow.prev{left:8px}.ln-arrow.next{right:8px}
 .ln-arrow[hidden],.ln-dots[hidden]{display:none}
-.ln-dots{position:absolute;left:0;right:0;bottom:-18px;display:flex;justify-content:center;gap:5px}
-.ln-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.35)}
+.ln-dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:5px}
+.ln-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 3px rgba(0,0,0,.4)}
 .ln-dots i.on{background:#3897f0}
 .ln-media{touch-action:pan-y}
-.ln-media[data-formato]:has(.ln-dots:not([hidden])){overflow:visible}
