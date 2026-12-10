@@ -78,3 +78,28 @@
 .ln-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 3px rgba(0,0,0,.4)}
 .ln-dots i.on{background:#3897f0}
 .ln-media{touch-action:pan-y}
+
+/* Tres negocios: un celular por negocio (inicio) */
+.ln-body{justify-self:stretch}
+.ln-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:36px}
+.ln-card.mini{grid-template-columns:1fr;align-items:start;align-content:start;margin-top:0;gap:18px;border-top:4px solid var(--c,#fd8505)}
+.ln-card.mini .ln-phone{max-width:240px}
+.ln-card.mini .ln-title{font-size:1.25rem;margin-bottom:8px}
+.ln-card.mini .ln-text{font-size:.95rem;margin-bottom:16px}
+.ln-card.mini .ln-guia{padding:12px 14px;margin-bottom:16px;border-left-color:var(--c,#fd8505)}
+.ln-card.mini .ln-guia strong{font-size:.92rem}
+.ln-card.mini .redes{gap:6px}
+.ln-card.mini .redes a{padding:7px 11px;font-size:.82rem}
+.ln-marca{justify-self:stretch;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.ln-marca b{font-size:1.05rem;font-weight:800;color:#0b1426}
+.ln-marca span{font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#52617c}
+.ln-tabs{display:none}
+@media (max-width:980px){
+  .ln-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 0}
+  .ln-tabs button{font:inherit;font-weight:700;font-size:.92rem;padding:9px 16px;border-radius:999px;border:1px solid rgba(24,39,73,.18);background:#fff;color:#0b1426;cursor:pointer}
+  .ln-tabs button.on{background:#0b1426;color:#fff;border-color:#0b1426}
+  .ln-trio{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin-top:18px;padding-bottom:10px;scrollbar-width:none}
+  .ln-trio::-webkit-scrollbar{display:none}
+  .ln-trio>.ln-card{flex:0 0 min(86%,360px);scroll-snap-align:start}
+}
+.ln-card[style*="--c"] .ln-guia{border-left-color:var(--c)}
