@@ -41,7 +41,7 @@
 
   <!-- Motion Engine: Lenis Smooth Scroll + GSAP 3.12 + ScrollTrigger -->
   <link rel="preload" as="image" href="/assets/images/hero-tower.webp" type="image/webp" fetchpriority="high" />
-    <link rel="stylesheet" href="/assets/menu.css" />
+    <link rel="stylesheet" href="/assets/menu.css?v=2" />
   <link rel="stylesheet" href="/assets/biz.css" />
   <link rel="stylesheet" href="/assets/vendor/lenis.css" />
   <script>if (matchMedia("(hover: hover) and (pointer: fine)").matches) document.write('<script defer src="/assets/vendor/lenis.min.js"><\/script>');</script>
@@ -218,6 +218,7 @@
   </script>
 
   <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="stylesheet" href="/assets/contenido.css" />
 </head>
 <body data-page="alveare">
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -225,6 +226,7 @@
   <div class="scroll-progress" id="scrollProgress"></div>
   <div class="film-grain" aria-hidden="true"></div>
 
+  <a class="hm-home" href="/" aria-label="Ir al inicio: Howard Luna"><img src="/assets/brand/logo-hl-192.png" alt="" width="42" height="42" />Howard Luna</a>
   <button class="hm-btn" id="hmBtn" type="button" aria-expanded="false" aria-controls="hmMenu" aria-label="Abrir menú">
     <span class="hm-lines" aria-hidden="true"><i></i><i></i></span>
   </button>
@@ -235,7 +237,7 @@
         <a href="/alveare/" aria-current="page"><small>02</small><span>Alveare</span><em>Comprar o invertir en un apartamento</em></a>
         <a href="/wiseservices/"><small>03</small><span>Wise Services</span><em>Administración de apartamentos y condominios</em></a>
         <a href="/isapromord/"><small>04</small><span>ISAPromoRD</span><em>Páginas web y Google Maps para negocios</em></a>
-        <a href="/guia-comprar-apartamento-santo-domingo-confotur/"><small>05</small><span>Guía 2026</span><em>Comprar apartamento en Santo Domingo</em></a>
+        <a href="/blog/"><small>05</small><span>Artículos y guías</span><em>Bienes raíces, administración y páginas web</em></a>
         <a href="/#contacto"><small>06</small><span>Contacto</span><em>Cuéntame qué necesitas</em></a>
       </nav>
       <aside class="hm-side">
@@ -620,6 +622,33 @@
             <button class="btn" type="button" id="leadMail" data-track="lead_email" style="border:1px solid rgba(255,255,255,0.35);color:#fff;">Enviar por correo</button>
           </div>
         </form>
+      </div>
+    </section>
+
+    <section class="bl" id="articulos" aria-labelledby="blT">
+      <div class="container">
+        <div class="bl-head">
+          <div>
+            <div class="bl-eyebrow">Artículos y guías · Bienes raíces</div>
+            <h2 id="blT" class="bz-h2">Guías para comprar <span class="serif-italic">sin sorpresas</span></h2>
+          </div>
+          <a class="bl-all" href="/blog/#bienes">Ver todos los de bienes raíces →</a>
+        </div>
+        <div class="bl-grid">
+<!-- ARTICULOS:INICIO -->
+          <a class="bl-card" data-cat="bienes" href="/guia-quien-paga-gastos-cierre-apartamento-rd/">
+            <span class="bl-img"><img src="/media/portada-quien-paga-que-900.webp" alt="" width="640" height="420" loading="lazy" /><b class="bl-pill">Bienes raíces</b></span>
+            <span class="bl-meta"><time datetime="2026-12-10">10 de diciembre de 2026</time></span>
+            <strong>Quién paga qué al cerrar la compra de un apartamento en RD</strong>
+            <span class="bl-x">Transferencia, notario, comisión, ganancia de capital del 10% e hipoteca: qué paga cada parte, con un ejemplo en números. Con su Reel.</span>
+          </a>
+          <a class="bl-card" data-cat="bienes" href="/guia-comprar-apartamento-santo-domingo-confotur/">
+            <span class="bl-img"><img src="/assets/images/torre-lista-atardecer.webp" alt="" width="640" height="420" loading="lazy" /><b class="bl-pill">Bienes raíces</b></span>
+            <span class="bl-meta"><time datetime="2026-11-23">23 de noviembre de 2026</time></span>
+            <strong>Cómo comprar un apartamento en Santo Domingo, paso a paso</strong>
+            <span class="bl-x">Zonas, separación, inicial, impuestos, Ley CONFOTUR y cómo comprar si vives en Estados Unidos. Con su Reel.</span>
+          </a><!-- ARTICULOS:FIN -->
+        </div>
       </div>
     </section>
 

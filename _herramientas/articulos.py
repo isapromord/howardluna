@@ -1,6 +1,7 @@
 """Genera las tarjetas de artículos de howardluna.com desde data/articulos.json.
 Uso:  python _herramientas/articulos.py <carpeta-del-sitio>
-Actualiza: index.html (los 3 más recientes) y blog/index.html (todos, con filtros)."""
+Actualiza: index.html (todos; el filtro muestra 3 por tema), blog/index.html (todos)
+y cada página de negocio solo con lo suyo: alveare (bienes), wiseservices (admin), isapromord (web)."""
 import json, sys, pathlib, html, re
 
 root = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '.')
@@ -34,5 +35,7 @@ def put(path, cards):
     p.write_text(new, encoding='utf-8')
     print(f'{path}: {len(cards)} artículos')
 
-put('index.html', [card(a) for a in arts[:3]])
+put('index.html', [card(a) for a in arts])
+for page, cat in (('alveare', 'bienes'), ('wiseservices', 'admin'), ('isapromord', 'web')):
+    put(f'{page}/index.html', [card(a) for a in arts if a['cat'] == cat][:3])
 put('blog/index.html', [card(a) for a in arts])

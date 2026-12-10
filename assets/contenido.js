@@ -47,3 +47,21 @@
     var m=$('lnMedia'); m.innerHTML=''; m.appendChild(v);
   });
 })();
+
+// Filtro de artículos del inicio: 3 por tema; «Ver todos» lleva a /blog/ con el mismo tema.
+(function () {
+  var chips = document.querySelector('.bl-chips[data-limite]');
+  if (!chips) return;
+  var lim = +chips.dataset.limite, sec = chips.closest('section');
+  var cards = [].slice.call(sec.querySelectorAll('.bl-card'));
+  var links = [].slice.call(sec.querySelectorAll('.bl-all, .bl-more'));
+  function filtra(f) {
+    var n = 0;
+    cards.forEach(function (c) { var ok = (f === 'todos' || c.dataset.cat === f) && n < lim; c.hidden = !ok; if (ok) n++; });
+    links.forEach(function (a) { a.href = f === 'todos' ? '/blog/' : '/blog/#' + f; });
+  }
+  [].forEach.call(chips.querySelectorAll('button'), function (b) {
+    b.addEventListener('click', function () { chips.querySelector('.on').classList.remove('on'); b.classList.add('on'); filtra(b.dataset.f); });
+  });
+  filtra('todos');
+})();
