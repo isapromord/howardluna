@@ -48,3 +48,13 @@
 .redes .ig svg{color:#E1306C}.redes .tt svg{color:#000}.redes .yt svg{color:#FF0000}.redes .fb svg{color:#1877F2}
 .redes.oscuro a{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.25);color:#fff}
 .redes.oscuro .tt svg{color:#fff}
+
+/* Formato del último post: la tarjeta toma la forma del post publicado */
+.ln-media[data-formato="1:1"]{aspect-ratio:1/1}
+.ln-media[data-formato="4:5"]{aspect-ratio:4/5}
+.ln-media[data-formato="16:9"]{aspect-ratio:16/9}
+.ln-card.ancho{grid-template-columns:minmax(0,560px) 1fr}
+.ln-card.cuadro{grid-template-columns:minmax(0,420px) 1fr}
+.ln-media video{object-fit:contain;background:#000}
+.ln-badge{position:absolute;top:14px;right:14px;padding:5px 11px;border-radius:999px;background:rgba(11,20,38,.78);color:#fff;font-size:.8rem;font-weight:800}
+@media (max-width:760px){.ln-card.ancho,.ln-card.cuadro{grid-template-columns:1fr}.ln-media[data-formato="16:9"],.ln-media[data-formato="1:1"],.ln-media[data-formato="4:5"]{max-width:none}}
