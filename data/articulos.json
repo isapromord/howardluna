@@ -2,6 +2,14 @@
   "_como_usar": "Para añadir un artículo, agrégalo arriba de la lista y corre: python _herramientas/articulos.py . Eso actualiza /blog/ y el bloque del inicio (los 3 más recientes). Categorías: bienes, admin, web.",
   "articulos": [
     {
+      "cat": "bienes",
+      "fecha": "2026-12-10",
+      "titulo": "Quién paga qué al cerrar la compra de un apartamento en RD",
+      "resumen": "Transferencia, notario, comisión, ganancia de capital del 10% e hipoteca: qué paga cada parte, con un ejemplo en números. Con su Reel.",
+      "url": "/guia-quien-paga-gastos-cierre-apartamento-rd/",
+      "imagen": "/media/portada-quien-paga-que-900.webp"
+    },
+    {
       "cat": "admin",
       "fecha": "2026-11-24",
       "titulo": "Cómo rentar tu apartamento en Santo Domingo si vives en el exterior",
