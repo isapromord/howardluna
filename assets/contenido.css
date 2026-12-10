@@ -1,0 +1,50 @@
+/* Bloque de artículos (inicio y /blog/) + "Lo último que publiqué" + íconos de redes */
+.bl{background:#fff;color:#0f1a2e;padding:clamp(72px,10vw,130px) 0}
+.bl-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.bl-eyebrow{font-size:.85rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#a84f00;margin-bottom:10px}
+.bl-all{font-weight:800;color:#0b1426;text-decoration:none;white-space:nowrap}
+.bl-all:hover{color:#fd8505}
+.bl-chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 28px}
+.bl-chips button{font:inherit;font-weight:700;font-size:.92rem;padding:9px 18px;border-radius:999px;border:1px solid rgba(24,39,73,.18);background:#fff;color:#0b1426;cursor:pointer}
+.bl-chips button.on{background:#0b1426;color:#fff;border-color:#0b1426}
+.bl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,28px)}
+.bl-card{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:#0b1426}
+.bl-card[hidden]{display:none}
+.bl-img{position:relative;display:block;aspect-ratio:64/42;border-radius:14px;overflow:hidden;background:#182749}
+.bl-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.bl-card:hover .bl-img img{transform:scale(1.05)}
+.bl-pill{position:absolute;top:14px;left:14px;padding:6px 12px;border-radius:999px;background:rgba(11,20,38,.78);color:#fff;font-size:.78rem;font-weight:800;letter-spacing:.04em;backdrop-filter:blur(6px)}
+.bl-meta{font-size:.84rem;font-weight:600;color:#52617c;margin-top:6px}
+.bl-meta em{font-style:normal;font-weight:700;color:#a84f00}
+.bl-card strong{font-size:1.1rem;line-height:1.32;font-weight:800}
+.bl-card:hover strong{text-decoration:underline;text-decoration-color:#fd8505;text-underline-offset:4px}
+.bl-x{font-size:.95rem;color:#52617c;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bl-empty{padding:40px;text-align:center;color:#52617c;border:1px dashed rgba(24,39,73,.2);border-radius:18px}
+.bl-more-wrap{text-align:center;margin-top:40px}
+.bl-more{display:inline-flex;font-weight:800;padding:14px 28px;border-radius:999px;background:#fd8505;color:#fff;text-decoration:none}
+@media (max-width:900px){.bl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.bl-grid{grid-template-columns:1fr}}
+
+.lo-nuevo{background:var(--canvas,#f5f7fb);color:var(--ink,#0f1a2e);padding:clamp(72px,10vw,130px) 0}
+.lo-nuevo .bl-eyebrow{margin-bottom:10px}
+.ln-card{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:clamp(24px,4vw,56px);align-items:center;margin-top:36px;padding:clamp(18px,3vw,30px);background:#fff;border:1px solid rgba(24,39,73,.1);border-radius:28px;box-shadow:0 30px 60px -36px rgba(11,20,38,.35)}
+.ln-media{position:relative;display:block;border-radius:18px;overflow:hidden;aspect-ratio:9/16;background:#0b1426}
+.ln-media img,.ln-media video{width:100%;height:100%;object-fit:cover;display:block}
+.ln-play{position:absolute;left:16px;bottom:16px;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:rgba(11,20,38,.78);color:#fff;font:inherit;font-weight:800;font-size:.9rem;border:0;cursor:pointer;backdrop-filter:blur(6px)}
+.ln-meta{font-size:.9rem;font-weight:700;color:#52617c;margin-bottom:10px}
+.ln-title{font-size:clamp(1.6rem,3vw,2.3rem);font-weight:800;line-height:1.12;letter-spacing:-.02em;color:#0b1426;margin-bottom:14px}
+.ln-text{font-size:1.05rem;color:#2b3852;margin-bottom:22px;max-width:52ch}
+.ln-guia{display:flex;gap:14px;align-items:center;padding:16px 18px;border-radius:16px;background:#fff8f0;border-left:4px solid #fd8505;text-decoration:none;color:#0b1426;margin-bottom:22px;transition:transform .3s}
+.ln-guia:hover{transform:translateX(4px)}
+.ln-guia small{display:block;font-weight:700;color:#52617c;font-size:.82rem}
+.ln-guia strong{font-size:1.02rem}
+@media (max-width:760px){.ln-card{grid-template-columns:1fr}.ln-media{max-width:300px;margin:0 auto;width:100%}}
+
+/* Botones de redes con logo */
+.redes{display:flex;flex-wrap:wrap;gap:8px}
+.redes a{display:inline-flex;align-items:center;gap:8px;padding:9px 16px 9px 12px;border-radius:999px;border:1px solid rgba(24,39,73,.16);background:#fff;text-decoration:none;font-weight:700;color:#0b1426;font-size:.92rem;transition:transform .25s,box-shadow .25s}
+.redes a:hover{transform:translateY(-2px);box-shadow:0 10px 22px -14px rgba(11,20,38,.5)}
+.redes svg{width:18px;height:18px;flex:none}
+.redes .ig svg{color:#E1306C}.redes .tt svg{color:#000}.redes .yt svg{color:#FF0000}.redes .fb svg{color:#1877F2}
+.redes.oscuro a{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.25);color:#fff}
+.redes.oscuro .tt svg{color:#fff}

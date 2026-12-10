@@ -1,0 +1,40 @@
+{
+  "_como_usar": "Para añadir un artículo, agrégalo arriba de la lista y corre: python _herramientas/articulos.py . Eso actualiza /blog/ y el bloque del inicio (los 3 más recientes). Categorías: bienes, admin, web.",
+  "articulos": [
+    {
+      "cat": "admin",
+      "fecha": "2026-11-24",
+      "titulo": "Cómo rentar tu apartamento en Santo Domingo si vives en el exterior",
+      "resumen": "Quién cobra la renta, quién arregla lo que se dañe y cómo recibir tu dinero cada mes sin estar aquí.",
+      "url": "https://wiseservicesrd.com/guia-rentar-apartamento-santo-domingo-desde-el-exterior/",
+      "sitio": "wiseservicesrd.com",
+      "imagen": "/media/renta-900.webp"
+    },
+    {
+      "cat": "bienes",
+      "fecha": "2026-11-23",
+      "titulo": "Cómo comprar un apartamento en Santo Domingo, paso a paso",
+      "resumen": "Zonas, separación, inicial, impuestos, Ley CONFOTUR y cómo comprar si vives en Estados Unidos. Con su Reel.",
+      "url": "/guia-comprar-apartamento-santo-domingo-confotur/",
+      "imagen": "/assets/images/torre-lista-atardecer.webp"
+    },
+    {
+      "cat": "web",
+      "fecha": "2026-11-23",
+      "titulo": "Cuánto cuesta una página web en República Dominicana (2026)",
+      "resumen": "Precios de páginas web, tiendas online, Google Maps, WhatsApp con IA y CRM: qué incluye cada uno y qué se paga cada mes.",
+      "url": "https://isapromord.com/guia-diseno-web-google-maps-rd/",
+      "sitio": "isapromord.com",
+      "imagen": "/assets/images/trabajos/esperilla-laptop-720.webp"
+    },
+    {
+      "cat": "admin",
+      "fecha": "2026-11-23",
+      "titulo": "Administración de condominios: Ley 5038, DGII y TSS",
+      "resumen": "Qué le exige la ley a un condominio: cuotas, asambleas y obligaciones con la DGII y la TSS.",
+      "url": "https://wiseservicesrd.com/guia-administracion-condominios-ley-50-38/",
+      "sitio": "wiseservicesrd.com",
+      "imagen": "/media/torre-900.webp"
+    }
+  ]
+}
