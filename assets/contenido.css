@@ -27,7 +27,8 @@
 
 .lo-nuevo{background:var(--canvas,#f5f7fb);color:var(--ink,#0f1a2e);padding:clamp(72px,10vw,130px) 0}
 .lo-nuevo .bl-eyebrow{margin-bottom:10px}
-.ln-card{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:clamp(24px,4vw,56px);align-items:center;margin-top:36px;padding:clamp(18px,3vw,30px);background:#fff;border:1px solid rgba(24,39,73,.1);border-radius:28px;box-shadow:0 30px 60px -36px rgba(11,20,38,.35)}
+.ln-card > div:last-child{justify-self:stretch}
+.ln-card{display:grid;grid-template-columns:minmax(0,300px) 1fr;justify-items:center;gap:clamp(24px,4vw,56px);align-items:center;margin-top:36px;padding:clamp(18px,3vw,30px);background:#fff;border:1px solid rgba(24,39,73,.1);border-radius:28px;box-shadow:0 30px 60px -36px rgba(11,20,38,.35)}
 .ln-media{position:relative;display:block;border-radius:18px;overflow:hidden;aspect-ratio:9/16;background:#0b1426}
 .ln-media img,.ln-media video{width:100%;height:100%;object-fit:cover;display:block}
 .ln-play{position:absolute;left:16px;bottom:16px;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:rgba(11,20,38,.78);color:#fff;font:inherit;font-weight:800;font-size:.9rem;border:0;cursor:pointer;backdrop-filter:blur(6px)}
@@ -38,7 +39,7 @@
 .ln-guia:hover{transform:translateX(4px)}
 .ln-guia small{display:block;font-weight:700;color:#52617c;font-size:.82rem}
 .ln-guia strong{font-size:1.02rem}
-@media (max-width:760px){.ln-card{grid-template-columns:1fr}.ln-media{max-width:300px;margin:0 auto;width:100%}}
+@media (max-width:760px){.ln-card{grid-template-columns:1fr}}
 
 /* Botones de redes con logo */
 .redes{display:flex;flex-wrap:wrap;gap:8px}
@@ -49,12 +50,22 @@
 .redes.oscuro a{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.25);color:#fff}
 .redes.oscuro .tt svg{color:#fff}
 
-/* Formato del último post: la tarjeta toma la forma del post publicado */
-.ln-media[data-formato="1:1"]{aspect-ratio:1/1}
+/* Celular fijo; dentro, el post en su formato real (como en Instagram) */
+.ln-phone{position:relative;width:100%;max-width:300px;aspect-ratio:9/18.5;padding:11px;border-radius:44px;background:linear-gradient(145deg,#1d2433,#05070c);box-shadow:0 0 0 2px #2b3345,0 40px 70px -30px rgba(11,20,38,.65)}
+.ln-phone::before{content:"";position:absolute;top:19px;left:50%;transform:translateX(-50%);width:88px;height:22px;border-radius:999px;background:#05070c;z-index:3}
+.ln-screen{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:#000;display:flex;flex-direction:column;justify-content:center}
+.ln-bar{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;align-items:center;gap:8px;padding:48px 14px 10px;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent);color:#fff;font-size:.8rem;font-weight:700}
+.ln-bar img{width:26px;height:26px;border-radius:50%;object-fit:cover;border:1.5px solid #fd8505}
+.ln-screen .ln-media{width:100%;max-width:none;margin:0;border-radius:0;aspect-ratio:9/16}
+.ln-media[data-formato="9:16"]{height:100%;aspect-ratio:auto}
 .ln-media[data-formato="4:5"]{aspect-ratio:4/5}
+.ln-media[data-formato="3:4"]{aspect-ratio:3/4}
+.ln-media[data-formato="1:1"]{aspect-ratio:1/1}
 .ln-media[data-formato="16:9"]{aspect-ratio:16/9}
-.ln-card.ancho{grid-template-columns:minmax(0,560px) 1fr}
-.ln-card.cuadro{grid-template-columns:minmax(0,420px) 1fr}
-.ln-media video{object-fit:contain;background:#000}
-.ln-badge{position:absolute;top:14px;right:14px;padding:5px 11px;border-radius:999px;background:rgba(11,20,38,.78);color:#fff;font-size:.8rem;font-weight:800}
-@media (max-width:760px){.ln-card.ancho,.ln-card.cuadro{grid-template-columns:1fr}.ln-media[data-formato="16:9"],.ln-media[data-formato="1:1"],.ln-media[data-formato="4:5"]{max-width:none}}
+.ln-media video{object-fit:cover}
+.ln-media[data-formato="16:9"] video{object-fit:contain}
+.ln-badge{position:absolute;top:12px;right:12px;padding:4px 10px;border-radius:999px;background:rgba(11,20,38,.78);color:#fff;font-size:.78rem;font-weight:800}
+.ln-media:not([data-formato="9:16"]) .ln-badge{top:12px}
+.ln-media[data-formato="9:16"] .ln-badge{top:58px}
+@media (max-width:760px){.ln-phone{margin:0 auto;max-width:280px}}
+.ln-play[hidden],.ln-guia[hidden]{display:none}

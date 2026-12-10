@@ -16,12 +16,12 @@
     $('lnMeta').textContent=item.tipo+' · '+f.toLocaleDateString('es-DO',{day:'numeric',month:'long',year:'numeric'});
     $('lnTitle').textContent=item.titulo; $('lnText').textContent=item.resumen;
     $('lnCover').src=item.portada;
-    /* formato: "9:16" (Reel/Short), "4:5" o "1:1" (foto/carrusel), "16:9" (video de YouTube) */
-    var fm=item.formato||'9:16', m=$('lnMedia'), c=$('lnCard');
-    m.dataset.formato=fm; c.classList.toggle('ancho',fm==='16:9'); c.classList.toggle('cuadro',fm==='1:1'||fm==='4:5');
+    /* formato: "9:16" (Reel/Short/pantalla completa), "4:5", "3:4" (rectangular nuevo de IG) o "1:1" (foto/carrusel), "16:9" (video horizontal) */
+    var fm=item.formato||'9:16', m=$('lnMedia');
+    m.dataset.formato=fm;
     var old=m.querySelector('.ln-badge'); if(old) old.remove();
     if(item.fotos>1){var b=document.createElement('span');b.className='ln-badge';b.textContent='1/'+item.fotos;m.appendChild(b);}
-    if(!item.video){$('lnPlay').hidden=true;}
+    $('lnPlay').hidden=!item.video;
     if(item.guia){$('lnGuia').href=item.guia.url;$('lnGuiaT').textContent=item.guia.titulo;$('lnGuia').hidden=false;}else{$('lnGuia').hidden=true;}
     var r=$('lnRedes'); r.innerHTML='';
     Object.keys(item.redes||{}).forEach(function(k){var x=RED[k]||['',k,''];var a=document.createElement('a');a.className=x[0];a.href=item.redes[k];a.target='_blank';a.rel='noopener noreferrer';a.innerHTML=x[2]+x[1];r.appendChild(a);});
