@@ -51,13 +51,13 @@
 .redes.oscuro .tt svg{color:#fff}
 
 /* Celular fijo; dentro, el post en su formato real (como en Instagram) */
-.ln-phone{position:relative;width:100%;max-width:300px;aspect-ratio:9/18.5;padding:11px;border-radius:44px;background:linear-gradient(145deg,#1d2433,#05070c);box-shadow:0 0 0 2px #2b3345,0 40px 70px -30px rgba(11,20,38,.65)}
-.ln-phone::before{content:"";position:absolute;top:19px;left:50%;transform:translateX(-50%);width:88px;height:22px;border-radius:999px;background:#05070c;z-index:3}
-.ln-screen{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:#000;display:flex;flex-direction:column;justify-content:center}
-.ln-bar{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;align-items:center;gap:8px;padding:48px 14px 10px;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent);color:#fff;font-size:.8rem;font-weight:700}
+.ln-phone{position:relative;width:100%;max-width:300px;aspect-ratio:9/19;padding:10px;border-radius:30px;background:linear-gradient(145deg,#1d2433,#05070c);box-shadow:0 0 0 2px #2b3345,0 40px 70px -30px rgba(11,20,38,.65)}
+.ln-phone::before{content:"";position:absolute;top:18px;left:50%;transform:translateX(-50%);width:80px;height:20px;border-radius:999px;background:#05070c;z-index:3}
+.ln-screen{position:relative;width:100%;height:100%;border-radius:21px;overflow:hidden;background:#000;display:flex;flex-direction:column;justify-content:center}
+.ln-bar{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;align-items:center;gap:8px;padding:44px 14px 10px;background:linear-gradient(180deg,rgba(0,0,0,.6),transparent);color:#fff;font-size:.8rem;font-weight:700}
 .ln-bar img{width:26px;height:26px;border-radius:50%;object-fit:cover;border:1.5px solid #fd8505}
 .ln-screen .ln-media{width:100%;max-width:none;margin:0;border-radius:0;aspect-ratio:9/16}
-.ln-media[data-formato="9:16"]{height:100%;aspect-ratio:auto}
+.ln-media[data-formato="9:16"]{aspect-ratio:9/16}
 .ln-media[data-formato="4:5"]{aspect-ratio:4/5}
 .ln-media[data-formato="3:4"]{aspect-ratio:3/4}
 .ln-media[data-formato="1:1"]{aspect-ratio:1/1}
@@ -66,6 +66,16 @@
 .ln-media[data-formato="16:9"] video{object-fit:contain}
 .ln-badge{position:absolute;top:12px;right:12px;padding:4px 10px;border-radius:999px;background:rgba(11,20,38,.78);color:#fff;font-size:.78rem;font-weight:800}
 .ln-media:not([data-formato="9:16"]) .ln-badge{top:12px}
-.ln-media[data-formato="9:16"] .ln-badge{top:58px}
+.ln-media[data-formato="9:16"] .ln-badge{top:40px}
 @media (max-width:760px){.ln-phone{margin:0 auto;max-width:280px}}
 .ln-play[hidden],.ln-guia[hidden]{display:none}
+
+/* Carrusel dentro del celular */
+.ln-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#0b1426;font:800 1rem/1 sans-serif;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.ln-arrow.prev{left:8px}.ln-arrow.next{right:8px}
+.ln-arrow[hidden],.ln-dots[hidden]{display:none}
+.ln-dots{position:absolute;left:0;right:0;bottom:-18px;display:flex;justify-content:center;gap:5px}
+.ln-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.35)}
+.ln-dots i.on{background:#3897f0}
+.ln-media{touch-action:pan-y}
+.ln-media[data-formato]:has(.ln-dots:not([hidden])){overflow:visible}
