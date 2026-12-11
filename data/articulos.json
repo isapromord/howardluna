@@ -1,48 +1,143 @@
 {
-  "_como_usar": "Para añadir un artículo, agrégalo arriba de la lista y corre: python _herramientas/articulos.py . Eso actualiza /blog/ y el bloque del inicio (los 3 más recientes). Categorías: bienes, admin, web.",
-  "articulos": [
-    {
-      "cat": "bienes",
-      "fecha": "2026-12-10",
-      "titulo": "Quién paga qué al cerrar la compra de un apartamento en RD",
-      "resumen": "Transferencia, notario, comisión, ganancia de capital del 10% e hipoteca: qué paga cada parte, con un ejemplo en números. Con su Reel.",
-      "url": "/guia-quien-paga-gastos-cierre-apartamento-rd/",
-      "imagen": "/media/portada-quien-paga-que-900.webp"
-    },
-    {
-      "cat": "admin",
-      "fecha": "2026-11-24",
-      "titulo": "Cómo rentar tu apartamento en Santo Domingo si vives en el exterior",
-      "resumen": "Quién cobra la renta, quién arregla lo que se dañe y cómo recibir tu dinero cada mes sin estar aquí.",
-      "url": "https://wiseservicesrd.com/guia-rentar-apartamento-santo-domingo-desde-el-exterior/",
-      "sitio": "wiseservicesrd.com",
-      "imagen": "/media/renta-900.webp"
-    },
-    {
-      "cat": "bienes",
-      "fecha": "2026-11-23",
-      "titulo": "Cómo comprar un apartamento en Santo Domingo, paso a paso",
-      "resumen": "Zonas, separación, inicial, impuestos, Ley CONFOTUR y cómo comprar si vives en Estados Unidos. Con su Reel.",
-      "url": "/guia-comprar-apartamento-santo-domingo-confotur/",
-      "imagen": "/assets/images/torre-lista-atardecer.webp"
-    },
-    {
-      "cat": "web",
-      "fecha": "2026-11-23",
-      "titulo": "Cuánto cuesta una página web en República Dominicana (2026)",
-      "resumen": "Precios de páginas web, tiendas online, Google Maps, WhatsApp con IA y CRM: qué incluye cada uno y qué se paga cada mes.",
-      "url": "https://isapromord.com/guia-diseno-web-google-maps-rd/",
-      "sitio": "isapromord.com",
-      "imagen": "/assets/images/trabajos/esperilla-laptop-720.webp"
-    },
-    {
-      "cat": "admin",
-      "fecha": "2026-11-23",
-      "titulo": "Administración de condominios: Ley 5038, DGII y TSS",
-      "resumen": "Qué le exige la ley a un condominio: cuotas, asambleas y obligaciones con la DGII y la TSS.",
-      "url": "https://wiseservicesrd.com/guia-administracion-condominios-ley-50-38/",
-      "sitio": "wiseservicesrd.com",
-      "imagen": "/media/torre-900.webp"
-    }
-  ]
+ "_como_usar": "Para añadir un artículo, agrégalo arriba de la lista y corre: python _herramientas/articulos.py . Eso actualiza /blog/ y el bloque del inicio (los 3 más recientes). Categorías: bienes, admin, web.",
+ "articulos": [
+  {
+   "cat": "bienes",
+   "fecha": "2026-12-10",
+   "titulo": "¿Es seguro comprar un apartamento en planos en RD?",
+   "resumen": "Cómo saber si el constructor es confiable, qué es el fideicomiso, qué pasa si se atrasa la entrega y cuándo conviene uno listo.",
+   "url": "/guia-comprar-apartamento-en-planos-seguro/",
+   "imagen": "/assets/images/hero-tower.webp"
+  },
+  {
+   "cat": "bienes",
+   "fecha": "2026-12-10",
+   "titulo": "Comprar apartamento en RD viviendo en el exterior",
+   "resumen": "Sin viajar, con poder notarial; préstamos para dominicanos fuera, extranjeros y residencia por inversión.",
+   "url": "/guia-comprar-apartamento-rd-desde-el-exterior/",
+   "imagen": "/assets/images/apex-interior.webp"
+  },
+  {
+   "cat": "bienes",
+   "fecha": "2026-12-10",
+   "titulo": "Ley CONFOTUR explicada fácil",
+   "resumen": "Qué impuestos te ahorras, por cuánto tiempo y cómo comprobar que el proyecto de verdad la tiene.",
+   "url": "/guia-ley-confotur/",
+   "imagen": "/assets/images/torre-lista-piscina.webp"
+  },
+  {
+   "cat": "bienes",
+   "fecha": "2026-12-10",
+   "titulo": "¿Santo Domingo o Punta Cana? Dónde invertir",
+   "resumen": "Zonas de la capital, Punta Cana, Cap Cana y Vista Cana; renta larga o Airbnb y cuánto puede dejar.",
+   "url": "/guia-santo-domingo-o-punta-cana-donde-invertir/",
+   "imagen": "/assets/images/apex-rooftop.webp"
+  },
+  {
+   "cat": "admin",
+   "fecha": "2026-12-10",
+   "titulo": "Cuánto cobra administrar apartamentos y condominios",
+   "resumen": "Desde 10% de la renta: qué incluye una buena administración, cómo se cotiza un condominio y señales de alerta.",
+   "url": "https://wiseservicesrd.com/guia-cuanto-cobra-administracion-apartamentos-condominios/",
+   "sitio": "wiseservicesrd.com",
+   "imagen": "/media/torre-900.webp"
+  },
+  {
+   "cat": "admin",
+   "fecha": "2026-12-10",
+   "titulo": "Cuota de mantenimiento del condominio: cálculo y morosos",
+   "resumen": "Cómo se calcula, qué pasa si un vecino no paga, las derramas y cómo cambiar de administrador.",
+   "url": "https://wiseservicesrd.com/guia-cuota-de-mantenimiento-condominio/",
+   "sitio": "wiseservicesrd.com",
+   "imagen": "/assets/images/apex-social.webp"
+  },
+  {
+   "cat": "admin",
+   "fecha": "2026-12-10",
+   "titulo": "Contrato de alquiler, depósito y desalojo (Ley 85-25)",
+   "resumen": "Lo que cambió con la nueva ley de alquileres: depósito, contrato, impuestos y qué hacer si el inquilino no paga.",
+   "url": "https://wiseservicesrd.com/guia-alquilar-apartamento-santo-domingo-contrato-desalojo/",
+   "sitio": "wiseservicesrd.com",
+   "imagen": "/media/renta-900.webp"
+  },
+  {
+   "cat": "admin",
+   "fecha": "2026-12-10",
+   "titulo": "¿Alquiler largo o Airbnb en Santo Domingo?",
+   "resumen": "Cuánto deja cada uno de verdad, el trabajo que lleva y lo que dice el reglamento de tu condominio.",
+   "url": "https://wiseservicesrd.com/guia-alquiler-largo-o-airbnb-santo-domingo/",
+   "sitio": "wiseservicesrd.com",
+   "imagen": "/assets/images/elements-day.webp"
+  },
+  {
+   "cat": "web",
+   "fecha": "2026-12-10",
+   "titulo": "Cómo salir en Google Maps con tu negocio",
+   "resumen": "Paso a paso: crear tu perfil, verificarlo con video, completarlo y conseguir reseñas reales.",
+   "url": "https://isapromord.com/guia-como-salir-en-google-maps/",
+   "sitio": "isapromord.com",
+   "imagen": "/assets/images/trabajos/capra-laptop-720.webp"
+  },
+  {
+   "cat": "web",
+   "fecha": "2026-12-10",
+   "titulo": "Por qué tu negocio no aparece en Google Maps",
+   "resumen": "Las causas más comunes (sin verificar, duplicados, datos distintos) y cómo arreglar cada una.",
+   "url": "https://isapromord.com/guia-negocio-no-aparece-en-google-maps/",
+   "sitio": "isapromord.com",
+   "imagen": "/assets/images/trabajos/pasion-pecuaria.webp"
+  },
+  {
+   "cat": "web",
+   "fecha": "2026-12-10",
+   "titulo": "Agente de WhatsApp con IA: qué es y cuánto cuesta",
+   "resumen": "La diferencia con las respuestas automáticas gratis de WhatsApp Business y cuándo vale la pena.",
+   "url": "https://isapromord.com/guia-agente-whatsapp-ia/",
+   "sitio": "isapromord.com",
+   "imagen": "/assets/images/trabajos/isatranslogic.webp"
+  },
+  {
+   "cat": "bienes",
+   "fecha": "2026-12-10",
+   "titulo": "Quién paga qué al cerrar la compra de un apartamento en RD",
+   "resumen": "Transferencia, notario, comisión, ganancia de capital del 10% e hipoteca: qué paga cada parte, con un ejemplo en números. Con su Reel.",
+   "url": "/guia-quien-paga-gastos-cierre-apartamento-rd/",
+   "imagen": "/media/portada-quien-paga-que-900.webp"
+  },
+  {
+   "cat": "admin",
+   "fecha": "2026-11-24",
+   "titulo": "Cómo rentar tu apartamento en Santo Domingo si vives en el exterior",
+   "resumen": "Quién cobra la renta, quién arregla lo que se dañe y cómo recibir tu dinero cada mes sin estar aquí.",
+   "url": "https://wiseservicesrd.com/guia-rentar-apartamento-santo-domingo-desde-el-exterior/",
+   "sitio": "wiseservicesrd.com",
+   "imagen": "/media/renta-900.webp"
+  },
+  {
+   "cat": "bienes",
+   "fecha": "2026-11-23",
+   "titulo": "Cómo comprar un apartamento en Santo Domingo, paso a paso",
+   "resumen": "Zonas, separación, inicial, impuestos, Ley CONFOTUR y cómo comprar si vives en Estados Unidos. Con su Reel.",
+   "url": "/guia-comprar-apartamento-santo-domingo-confotur/",
+   "imagen": "/assets/images/torre-lista-atardecer.webp"
+  },
+  {
+   "cat": "web",
+   "fecha": "2026-11-23",
+   "titulo": "Cuánto cuesta una página web en República Dominicana (2026)",
+   "resumen": "Precios de páginas web, tiendas online, Google Maps, WhatsApp con IA y CRM: qué incluye cada uno y qué se paga cada mes.",
+   "url": "https://isapromord.com/guia-diseno-web-google-maps-rd/",
+   "sitio": "isapromord.com",
+   "imagen": "/assets/images/trabajos/esperilla-laptop-720.webp"
+  },
+  {
+   "cat": "admin",
+   "fecha": "2026-11-23",
+   "titulo": "Administración de condominios: Ley 5038, DGII y TSS",
+   "resumen": "Qué le exige la ley a un condominio: cuotas, asambleas y obligaciones con la DGII y la TSS.",
+   "url": "https://wiseservicesrd.com/guia-administracion-condominios-ley-50-38/",
+   "sitio": "wiseservicesrd.com",
+   "imagen": "/media/torre-900.webp"
+  }
+ ]
 }
