@@ -251,7 +251,7 @@
         const ipiSaved = hasConfotur ? ipiTaxable * 0.01 * years : 0;
         const equityGain = price * (Math.pow(1.06, years) - 1);
         const downPayment = price * 0.20;
-        const totalBenefit = transferSaved + ipiSaved + equityGain;
+        const totalBenefit = transferSaved + ipiSaved; // solo impuestos; la posible subida va aparte
 
         document.getElementById('simPriceOut').textContent = fmtUSD(price);
         document.getElementById('simYearsOut').textContent = `${years} años`;
@@ -262,7 +262,7 @@
         document.getElementById('simTotalBenefit').textContent = fmtUSD(totalBenefit);
 
         const msg = encodeURIComponent(
-          `Hola Howard, simulé mi inversión en tu web: Presupuesto ${fmtUSD(price)}, horizonte ${years} años, CONFOTUR: ${hasConfotur ? 'Sí' : 'No'} (beneficio proyectado ${fmtUSD(totalBenefit)}). ¿Qué proyectos verificados me recomiendas? (desde calculadora de ${location.hostname + location.pathname})`
+          `Hola Howard, simulé mi inversión en tu web: Presupuesto ${fmtUSD(price)}, horizonte ${years} años, CONFOTUR: ${hasConfotur ? 'Sí' : 'No'} (ahorro en impuestos ${fmtUSD(totalBenefit)}). ¿Qué proyectos verificados me recomiendas? (desde calculadora de ${location.hostname + location.pathname})`
         );
         document.getElementById('simWaBtn').href = `https://wa.me/18294554783?text=${msg}`;
       };
