@@ -34,7 +34,7 @@
     carrusel(m,item.imagenes&&item.imagenes.length>1?item.imagenes:null);
     q(c,'.ln-play').hidden=!item.video;
     var g=q(c,'.ln-guia');
-    if(item.guia){g.href=item.guia.url; q(g,'strong').textContent=item.guia.titulo; g.hidden=false;
+    if(item.guia){g.href=item.guia.url; q(g,'small').textContent=item.guia.invitacion||'Más detalles en la guía'; q(g,'strong').textContent='Leer la guía →'; g.title=item.guia.titulo; g.setAttribute('aria-label','Leer la guía: '+item.guia.titulo); g.hidden=false;
       if(/^https?:/.test(item.guia.url)){g.target='_blank';g.rel='noopener';}else{g.removeAttribute('target');}}
     else g.hidden=true;
     var r=q(c,'.redes'); r.innerHTML='';
