@@ -7,6 +7,12 @@
 <title>Ficha del penthouse en Altos de Arroyo Hondo · Howard Luna</title>
 <meta name="description" content="Penthouse de 185 m² en Altos de Arroyo Hondo III, Santo Domingo. Recibe la ficha completa.">
 <link rel="icon" href="/assets/brand/logo-hl-192.png">
+<!-- Meta Pixel: howardluna.com - Web -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','4504584086459339');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=4504584086459339&ev=PageView&noscript=1"></noscript>
 <link rel="preload" as="image" href="terraza.webp">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
@@ -99,7 +105,7 @@ footer b{color:var(--cream)}
       <form id="f" novalidate>
         <div class="fld"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5Z"/></svg><input type="text" id="nombre" autocomplete="name" placeholder=" " required><label for="nombre">Tu nombre</label></div>
         <div class="fld"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg><input type="tel" id="tel" autocomplete="tel" inputmode="tel" placeholder=" " required><label for="tel">WhatsApp o teléfono</label></div>
-        <div class="fld"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18c.6 0 1 .4 1 1v12c0 .6-.4 1-1 1H3c-.6 0-1-.4-1-1V6c0-.6.4-1 1-1Zm9 7.2L4 7.3V17h16V7.3l-8 4.9Zm0-2.3L19.4 7H4.6l7.4 2.9Z"/></svg><input type="email" id="correo" autocomplete="email" inputmode="email" placeholder=" " required><label for="correo">Correo electrónico</label></div>
+        <div class="fld"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18c.6 0 1 .4 1 1v12c0 .6-.4 1-1 1H3c-.6 0-1-.4-1-1V6c0-.6.4-1 1-1Zm9 7.2L4 7.3V17h16V7.3l-8 4.9Zm0-2.3L19.4 7H4.6l7.4 2.9Z"/></svg><input type="email" id="correo" autocomplete="email" inputmode="email" placeholder=" "><label for="correo">Correo electrónico (opcional)</label></div>
         <label class="consent"><input type="checkbox" id="ok" required><span>Acepto que Howard Luna use estos datos solo para enviarme la ficha y contactarme sobre este penthouse. <a href="/aviso-legal/">Aviso legal</a></span></label>
         <p class="err" id="err" role="alert"></p>
         <button class="go" type="submit" id="go"><span>Ver la ficha del penthouse</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -127,10 +133,11 @@ f.addEventListener('submit',async e=>{
   const dig=t.replace(/\D/g,'');
   if(n.length<2)return msg('Escribe tu nombre.');
   if(dig.length<10)return msg('Escribe un teléfono válido, con código de área.');
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c))return msg('Revisa tu correo electrónico.');
+  if(c&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c))return msg('Revisa tu correo electrónico.');
   if(!f.querySelector('#ok').checked)return msg('Marca la casilla para aceptar el uso de tus datos.');
   msg('');go.disabled=true;go.textContent='Abriendo la ficha…';
   if(ENDPOINT){try{await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({nombre:n,telefono:t,correo:c,fuente,pagina:'penthouse-arroyo-hondo'})});}catch(_){}}
+  if(window.fbq)fbq('track','Lead',{content_name:'Penthouse Altos de Arroyo Hondo',content_category:fuente},{eventID:'lead-'+Date.now()});
   document.getElementById('hola').textContent=n.split(' ')[0];
   document.getElementById('box').classList.add('done');
   window.open('/penthouse.pdf','_blank');
