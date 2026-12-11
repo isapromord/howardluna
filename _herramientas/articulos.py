@@ -20,7 +20,7 @@ def card(a, ind='          '):
     sitio = f' · <em>{html.escape(a["sitio"])} ↗</em>' if ext and a.get('sitio') else ''
     e = html.escape
     return (f'{ind}<a class="bl-card" data-cat="{a["cat"]}" href="{e(a["url"])}"{tgt}>\n'
-            f'{ind}  <span class="bl-img"><img src="{e(a["imagen"])}" alt="" width="640" height="420" loading="lazy" /><b class="bl-pill">{CAT[a["cat"]]}</b></span>\n'
+            f'{ind}  <span class="bl-img"><img src="{e(a["imagen"])}" alt="{e(a["titulo"])}" width="640" height="420" loading="lazy" /><b class="bl-pill">{CAT[a["cat"]]}</b></span>\n'
             f'{ind}  <span class="bl-meta"><time datetime="{a["fecha"]}">{fecha(a["fecha"])}</time>{sitio}</span>\n'
             f'{ind}  <strong>{e(a["titulo"])}</strong>\n'
             f'{ind}  <span class="bl-x">{e(a["resumen"])}</span>\n'
