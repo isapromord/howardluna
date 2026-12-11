@@ -170,8 +170,8 @@
 .ft-red a{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.18);color:#fff;transition:background .2s,border-color .2s}
 .ft-red a:hover{background:rgba(255,255,255,.1);border-color:var(--c)}
 .ft-red svg{width:16px;height:16px}
-[data-page="home"] .footer-links,[data-page="alveare"] .footer-links,[data-page="isa"] .footer-links{flex-direction:column;gap:12px}
-@media (min-width:900px){[data-page="home"] footer .footer-top,[data-page="alveare"] footer .footer-top,[data-page="isa"] footer .footer-top{grid-template-columns:1.3fr .8fr 1fr !important;display:grid !important;gap:48px}}
+[data-page="home"] .footer-links,[data-page="alveare"] .footer-links,[data-page="isa"] .footer-links,[data-page="wise"] .footer-links{flex-direction:column;gap:12px}
+@media (min-width:900px){[data-page="home"] footer .footer-top,[data-page="alveare"] footer .footer-top,[data-page="isa"] footer .footer-top,[data-page="wise"] footer .footer-top{grid-template-columns:1.3fr .8fr 1fr !important;display:grid !important;gap:48px}}
 #leadMail{background:transparent}#leadMail:hover{background:rgba(255,255,255,.08)}
 
 /* ===== Alveare: los 4 pasos en una fila ===== */
@@ -189,3 +189,12 @@
   .bz-alveare .project-card.hs-end{grid-column:span 2}
   .bz-alveare .hs-progress{display:none}
 }
+
+/* ===== Wise: los 4 puntos en cuadrícula, sin scroll trabado ===== */
+.bz-scene-wise .bz-scene-grid{grid-template-columns:1fr}
+.bz-scene-wise .bz-steps{display:grid;grid-template-columns:repeat(2,1fr);gap:20px 40px;margin-top:32px}
+.bz-scene-wise .bz-step{min-height:0;opacity:1;border-color:var(--c);padding:6px 0 6px 24px}
+@media (max-width:860px){.bz-scene-wise .bz-steps{grid-template-columns:1fr;gap:18px}}
+.bz-band-ctas{display:flex;flex-wrap:wrap;gap:12px}
+.bz-band .bz-btn-line{background:transparent;color:#0b1426;border:2px solid #0b1426}
+.bz-band .bz-btn-line:hover{background:rgba(11,20,38,.08);box-shadow:none}
