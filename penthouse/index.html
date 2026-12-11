@@ -118,8 +118,8 @@ footer b{color:var(--cream)}
   <footer><b>Howard Luna</b> · Asesor inmobiliario · Alveare Realty<br>Algunas imágenes de la ficha tienen ambientación digital.</footer>
 </main>
 <script>
-/* Donde se guardan los datos (Google Sheets vía Apps Script). Vacío = vista previa, no guarda nada. */
-const ENDPOINT = '';
+/* Los datos van a la hoja "Leads Penthouse Altos de Arroyo Hondo" (Google Sheets, Apps Script "Formulario Penthouse Leads"). */
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbyg3wfszk_e9wboJiO25Vz66FH15N3cFMsuqLv-M2VxySA8CdRFgiyiY3sBOpfnv5kmiA/exec';
 const f=document.getElementById('f'),err=document.getElementById('err'),go=document.getElementById('go');
 const fuente=new URLSearchParams(location.search).get('src')||'directo';
 f.addEventListener('submit',async e=>{
