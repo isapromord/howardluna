@@ -20,7 +20,12 @@
       // Formulario de contacto: arma el mensaje y lo envía por WhatsApp o correo
       const leadForm = document.getElementById('leadForm');
       if (leadForm) {
-        const v = (id) => (document.getElementById(id).value || '').trim();
+        const v = (id) => ((document.getElementById(id) || {}).value || '').trim();
+        // Solo el negocio elegido, nunca lo que escribió la persona
+        const negocio = () => {
+          const t = v('leadInterest').toLowerCase();
+          return /apartamento/.test(t) ? 'alveare' : /web/.test(t) ? 'isapromord' : /administra/.test(t) ? 'wise' : t ? 'otro' : (document.body.dataset.page || 'sin_elegir');
+        };
         const build = () => {
           const err = document.getElementById('leadError');
           if (!v('leadName') || !document.getElementById('leadConsent').checked) {
@@ -29,15 +34,17 @@
             return null;
           }
           err.hidden = true;
-          return `Hola Howard, soy ${v('leadName')}. Me interesa: ${v('leadInterest') || 'n/d'}. Tel: ${v('leadPhone') || 'n/d'}. Presupuesto: ${v('leadBudget') || 'n/d'}. Zona: ${v('leadZone') || 'n/d'}. Resido en: ${v('leadResidence') || 'n/d'}. ${v('leadMsg')}`.trim();
+          const extra = [['Presupuesto', 'leadBudget'], ['Zona', 'leadZone'], ['Resido en', 'leadResidence']]
+            .filter(([, id]) => document.getElementById(id)).map(([k, id]) => `${k}: ${v(id) || 'n/d'}. `).join('');
+          return `Hola Howard, soy ${v('leadName')}. Me interesa: ${v('leadInterest') || 'n/d'}. Tel: ${v('leadPhone') || 'n/d'}. ${extra}${v('leadMsg')}`.trim();
         };
         document.getElementById('leadWa').addEventListener('click', () => {
           const m = build();
-          if (m) { track('generate_lead', { via: 'whatsapp' }); window.open('https://wa.me/18294554783?text=' + encodeURIComponent(m + ' (desde formulario de ' + location.hostname + location.pathname + ')'), '_blank', 'noopener'); }
+          if (m) { track('generate_lead', { via: 'whatsapp', negocio: negocio() }); track('whatsapp_click', { ubicacion: 'formulario' }); window.open('https://wa.me/18294554783?text=' + encodeURIComponent(m + ' (desde formulario de ' + location.hostname + location.pathname + ')'), '_blank', 'noopener'); }
         });
         document.getElementById('leadMail').addEventListener('click', () => {
           const m = build();
-          if (m) { track('generate_lead', { via: 'email' }); window.location.href = 'mailto:howard@alveare.do?subject=' + encodeURIComponent('Consulta desde la web de Howard Luna') + '&body=' + encodeURIComponent(m); }
+          if (m) { track('generate_lead', { via: 'email', negocio: negocio() }); track('email_click', { ubicacion: 'formulario' }); window.location.href = 'mailto:howard@alveare.do?subject=' + encodeURIComponent('Consulta desde la web de Howard Luna') + '&body=' + encodeURIComponent(m); }
         });
       }
 

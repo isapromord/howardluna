@@ -130,3 +130,46 @@
 /* «Leer la guía →» en la esquina inferior derecha del recuadro */
 .ln-card .ln-guia>span:last-child{flex:1;display:flex;flex-direction:column;align-self:stretch}
 .ln-card .ln-guia strong{align-self:flex-end;margin-top:auto;padding-top:8px;white-space:nowrap}
+
+/* ===== Inicio: portada de una pantalla con tres puertas ===== */
+.hh{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 75% 20%,#1d2f57 0%,#0b1426 62%);color:#fff;padding:clamp(96px,12vh,130px) 0 clamp(36px,5vh,56px)}
+.hh-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(20px,4vw,56px);align-items:end}
+.hh-kicker{font-size:.95rem;font-weight:700;color:#ffb35c;letter-spacing:.02em;margin-bottom:14px}
+.hh-name{font-size:clamp(3.4rem,9vw,7.6rem);font-weight:800;letter-spacing:-.05em;line-height:.92;color:#fff}
+.hh-name .serif-italic{color:#fd8505;letter-spacing:-.02em}
+.hh-lead{font-size:clamp(1.08rem,1.5vw,1.3rem);line-height:1.6;margin-top:22px;max-width:34em;color:rgba(235,241,252,.86)}
+.hh-lead strong{color:#fff}
+.hh-cta{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:28px}
+.hh-wa{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:999px;background:#fd8505;color:#fff;font-weight:800;text-decoration:none;box-shadow:0 14px 30px -14px rgba(3,8,20,.7);transition:transform .25s}
+.hh-wa:hover{transform:translateY(-2px)}
+.hh-link{color:rgba(235,241,252,.85);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(235,241,252,.35);padding-bottom:2px}
+.hh-link:hover{color:#fff;border-color:#fff}
+.hh-photo{align-self:end;justify-self:center;height:clamp(300px,44vh,470px);aspect-ratio:3/4;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent);mask-image:linear-gradient(180deg,#000 72%,transparent)}
+.hh-photo img{width:100%;height:auto;display:block}
+.hh-doors{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(18px,3vh,30px)}
+.hh-door{position:relative;display:grid;gap:6px;padding:20px 22px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-top:3px solid var(--c);color:#fff;text-decoration:none;transition:transform .3s cubic-bezier(.16,1,.3,1),background .3s}
+.hh-door:hover{transform:translateY(-4px);background:rgba(255,255,255,.1)}
+.hh-door:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.hh-dtop{display:flex;align-items:center;gap:8px;font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+.hh-dtop img{width:22px;height:22px;border-radius:50%;background:#fff;object-fit:contain}
+.hh-door strong{font-size:1.3rem;font-weight:800;letter-spacing:-.01em}
+.hh-dtx{font-size:.95rem;line-height:1.5;color:rgba(235,241,252,.78)}
+.hh-door b{margin-top:6px;font-size:.92rem;color:var(--c)}
+@media (max-width:860px){
+  .hh-grid{grid-template-columns:1fr}
+  .hh-photo{display:none}
+  .hh-doors{grid-template-columns:1fr;gap:12px}
+  .hh-door{padding:16px 18px}
+}
+
+/* ===== Pie: redes agrupadas por negocio ===== */
+.ft-redes{display:grid;gap:12px;align-content:start}
+.ft-red{display:grid;grid-template-columns:118px 1fr;align-items:center;gap:12px}
+.ft-red b{font-size:.88rem;font-weight:800;color:var(--c)}
+.ft-red div{display:flex;gap:8px}
+.ft-red a{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.18);color:#fff;transition:background .2s,border-color .2s}
+.ft-red a:hover{background:rgba(255,255,255,.1);border-color:var(--c)}
+.ft-red svg{width:16px;height:16px}
+[data-page="home"] .footer-links{flex-direction:column;gap:12px}
+@media (min-width:900px){[data-page="home"] footer .footer-top{grid-template-columns:1.3fr .8fr 1fr !important;display:grid !important;gap:48px}}
+#leadMail{background:transparent}#leadMail:hover{background:rgba(255,255,255,.08)}

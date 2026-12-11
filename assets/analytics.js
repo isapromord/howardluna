@@ -30,6 +30,19 @@
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a) return;
     var name = a.hostname === 'wa.me' ? 'whatsapp_click' : a.protocol === 'tel:' ? 'phone_click' : a.protocol === 'mailto:' ? 'email_click' : null;
-    if (name) window.gtag('event', name);
+    if (name) window.gtag('event', name, { ubicacion: lugar(a) });
   }, true);
+
+  // Dónde estaba el botón: portada, menú, pie, botón flotante, tarjeta o la sección
+  function lugar(el) {
+    if (el.classList.contains('wa-fab')) return 'boton_flotante';
+    if (el.closest('.hm-menu')) return 'menu';
+    if (el.closest('footer')) return 'pie';
+    if (el.closest('.ln-card')) return 'tarjeta';
+    var s = el.closest('section');
+    if (!s) return 'pagina';
+    if (s.classList.contains('hh')) return 'portada';
+    return s.id || s.className.split(' ')[0] || 'pagina';
+  }
+  window.hlLugar = lugar;
 })();
