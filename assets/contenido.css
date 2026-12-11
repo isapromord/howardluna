@@ -103,3 +103,25 @@
   .ln-trio>.ln-card{flex:0 0 min(86%,360px);scroll-snap-align:start}
 }
 .ln-card[style*="--c"] .ln-guia{border-left-color:var(--c)}
+/* Tres tarjetas alineadas por filas: nombre, celular, fecha, título, texto, guía y redes
+   quedan a la misma altura en las tres (subgrid). En el celular (carrusel) cada tarjeta va sola. */
+@media (min-width:981px){
+  .ln-trio{grid-template-rows:repeat(7,auto);row-gap:0}
+  .ln-trio>.ln-card.mini{grid-row:span 7;display:grid;grid-template-rows:subgrid;row-gap:0}
+  .ln-card.mini .ln-body{display:contents}
+  .ln-card.mini .ln-marca{margin-bottom:18px}
+  .ln-card.mini .ln-phone{margin-bottom:22px}
+  .ln-card.mini .ln-meta,.ln-card.mini .ln-title,.ln-card.mini .ln-text,.ln-card.mini .ln-guia,.ln-card.mini .redes{justify-self:stretch;align-self:start}
+  .ln-card.mini .ln-guia{align-self:stretch}
+  .ln-card.mini .redes{align-self:end}
+}
+/* Redes: solo el logo, en una línea; en las tarjetas de los celulares, centradas */
+.ln-card .redes{flex-wrap:nowrap;gap:10px}
+.ln-card .redes a{width:46px;height:46px;padding:0;justify-content:center;gap:0;font-size:0;border-radius:50%}
+.ln-card .redes svg{width:20px;height:20px}
+.ln-card.mini .redes{justify-content:center}
+.ln-card.mini .redes a{padding:0;font-size:0}
+/* Logos de redes un poco más grandes y separados */
+.ln-card .redes{gap:16px}
+.ln-card .redes a{width:54px;height:54px}
+.ln-card .redes svg{width:24px;height:24px}

@@ -38,7 +38,7 @@
       if(/^https?:/.test(item.guia.url)){g.target='_blank';g.rel='noopener';}else{g.removeAttribute('target');}}
     else g.hidden=true;
     var r=q(c,'.redes'); r.innerHTML='';
-    Object.keys(item.redes||{}).forEach(function(k){var x=RED[k]||['',k,''];var a=document.createElement('a');a.className=x[0];a.href=item.redes[k];a.target='_blank';a.rel='noopener noreferrer';a.innerHTML=x[2]+x[1];r.appendChild(a);});
+    Object.keys(item.redes||{}).forEach(function(k){var x=RED[k]||['',k,''];var a=document.createElement('a');a.className=x[0];a.href=item.redes[k];a.target='_blank';a.rel='noopener noreferrer';a.title=x[1];a.innerHTML=x[2]+x[1];r.appendChild(a);});
   }
   [].forEach.call(document.querySelectorAll('.ln-card[data-fuente]'),function(c){
     var item=null;

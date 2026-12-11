@@ -36,7 +36,7 @@ def card(m, mini, ind):
             f'{ind}      <span style="font-size:1.6rem" aria-hidden="true">📘</span>\n'
             f'{ind}      <span><small>Los números completos están en la guía</small><strong>{e(g["titulo"])}</strong></span>\n'
             f'{ind}    </a>\n') if g else f'{ind}    <a class="ln-guia" hidden><span></span><span><small></small><strong></strong></span></a>\n'
-    redes = ''.join(f'<a class="{RED[k][0]}" href="{e(u)}" target="_blank" rel="noopener noreferrer">{RED[k][2]}{RED[k][1]}</a>'
+    redes = ''.join(f'<a class="{RED[k][0]}" href="{e(u)}" target="_blank" rel="noopener noreferrer" aria-label="{e(m["nombre"])} en {RED[k][1]}" title="{RED[k][1]}">{RED[k][2]}{RED[k][1]}</a>'
                     for k, u in (it.get('redes') or {}).items() if k in RED)
     cab = (f'{ind}  <div class="ln-marca"><b>{e(m["nombre"])}</b><span>{e(m["tema"])}</span></div>\n') if mini else ''
     alt = e(('Portada: ' if not it.get('video') else 'Portada del Reel: ') + it['titulo'])
