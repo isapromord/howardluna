@@ -198,3 +198,13 @@
 .bz-band-ctas{display:flex;flex-wrap:wrap;gap:12px}
 .bz-band .bz-btn-line{background:transparent;color:#0b1426;border:2px solid #0b1426}
 .bz-band .bz-btn-line:hover{background:rgba(11,20,38,.08);box-shadow:none}
+
+/* Reseñas de clientes (/alveare/) */
+.rs{background:#fff;color:#0f1a2e;padding:clamp(72px,10vw,130px) 0}
+.rs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,88px);margin-top:clamp(32px,4vw,52px)}
+.rs-item{margin:0;display:flex;flex-direction:column;gap:20px}
+.rs-item blockquote{margin:0;font-size:clamp(1.25rem,2.1vw,1.7rem);line-height:1.4;font-weight:600;letter-spacing:-.01em;color:#0b1426;text-wrap:pretty}
+.rs-item figcaption{font-weight:800;color:#a84f00}
+.rs-src{margin-top:clamp(28px,3.5vw,44px);color:#52617c}
+.rs-src a{color:#0b1426;font-weight:700;text-underline-offset:4px}
+@media (max-width:760px){.rs-grid{grid-template-columns:1fr}}
